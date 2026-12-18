@@ -1,0 +1,12 @@
+{
+  "paper_id": "synthetic-001",
+  "source": "original synthetic example: estimating histogram quantiles",
+  "nodes": [
+    {"id":"p","role":"prior_work","text":"A fixed-width histogram summarizes observations in bounded memory."},
+    {"id":"g","role":"gap","text":"Wide bins can obscure tail quantiles in skewed distributions.","parents":["p"]},
+    {"id":"m","role":"method_detail","text":"Allocate more resolution near the quantile of interest.","parents":["g"]},
+    {"id":"e","role":"setup","text":"Compare equally sized summaries on synthetic skewed distributions.","parents":["m"]},
+    {"id":"r","role":"result","text":"Illustrative result: error changes with the bin allocation.","parents":["e"]},
+    {"id":"a","role":"analysis","text":"Separate approximation error from sampling error before drawing conclusions.","parents":["r"]}
+  ]
+}
