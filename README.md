@@ -21,3 +21,12 @@ python -m pesto_prime compare paired-results.json
 See [research and validation notes](docs/RESEARCH.md).
 
 This is a foundation for building and evaluating **benign research datasets**, not a model trainer or an autonomous executor. Graph annotation, semantic deduplication, model judgment and experiment review are external human-reviewed inputs. Do not treat rubric scores or synthetic fixtures as scientific results. The ledger is tamper-evident relative to a trusted head hash, not an authenticated storage system.
+
+## Wave 2: Evidence integrity
+
+```sh
+python -m pesto_prime audit examples/audit.json
+python -m pesto_prime calibrate examples/calibration.json
+```
+
+New offline tools: cross-partition lexical overlap screening, judge calibration against human-labeled cases, and a protocol-bound paired benchmark report with cost and failure accounting. See [Wave 2](docs/WAVE2.md) for interfaces, assumptions and limitations.
