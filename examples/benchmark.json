@@ -1,0 +1,72 @@
+{
+  "protocol": {
+    "name": "synthetic-estimation",
+    "cases": [
+      {
+        "id": "a",
+        "family_id": "family-a",
+        "category": "estimation",
+        "fixture_hash": "fixture-a"
+      },
+      {
+        "id": "b",
+        "family_id": "family-b",
+        "category": "estimation",
+        "fixture_hash": "fixture-b"
+      }
+    ],
+    "evaluator_hash": "synthetic-evaluator",
+    "baseline": "baseline",
+    "candidate": "candidate",
+    "minimum_effect": 0.02,
+    "max_cost_ratio": 1.25,
+    "resamples": 2000,
+    "seed": 0
+  },
+  "results": [
+    {
+      "case_id": "a",
+      "arm": "baseline",
+      "score": 0.4,
+      "status": "ok",
+      "evaluator_hash": "synthetic-evaluator",
+      "protocol_hash": "09a9086b4f5c335582f31b430d74aef14c5a5cae7ea9b04aeecd7ba4040c46b9",
+      "fixture_hash": "fixture-a",
+      "artifact_hash": "synthetic-a-baseline",
+      "cost": 1
+    },
+    {
+      "case_id": "a",
+      "arm": "candidate",
+      "score": 0.7,
+      "status": "ok",
+      "evaluator_hash": "synthetic-evaluator",
+      "protocol_hash": "09a9086b4f5c335582f31b430d74aef14c5a5cae7ea9b04aeecd7ba4040c46b9",
+      "fixture_hash": "fixture-a",
+      "artifact_hash": "synthetic-a-candidate",
+      "cost": 1
+    },
+    {
+      "case_id": "b",
+      "arm": "baseline",
+      "score": 0.4,
+      "status": "ok",
+      "evaluator_hash": "synthetic-evaluator",
+      "protocol_hash": "09a9086b4f5c335582f31b430d74aef14c5a5cae7ea9b04aeecd7ba4040c46b9",
+      "fixture_hash": "fixture-b",
+      "artifact_hash": "synthetic-b-baseline",
+      "cost": 1
+    },
+    {
+      "case_id": "b",
+      "arm": "candidate",
+      "score": 0.7,
+      "status": "ok",
+      "evaluator_hash": "synthetic-evaluator",
+      "protocol_hash": "09a9086b4f5c335582f31b430d74aef14c5a5cae7ea9b04aeecd7ba4040c46b9",
+      "fixture_hash": "fixture-b",
+      "artifact_hash": "synthetic-b-candidate",
+      "cost": 1
+    }
+  ]
+}
