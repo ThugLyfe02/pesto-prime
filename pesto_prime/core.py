@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from hashlib import sha256
 from heapq import heapify, heappop, heappush
 import json
+from types import MappingProxyType
 
 ROLES = frozenset("""
 background prior_work motivation problem gap direction hypothesis insight
@@ -43,7 +44,7 @@ class PaperGraph:
             raise ValueError("paper identity and source required")
         self.paper_id, self.source = paper_id, source
         nodes = tuple(nodes)
-        self.nodes = {n.id: n for n in nodes}
+        self.nodes = MappingProxyType({n.id: n for n in nodes})
         if not nodes or len(self.nodes) != len(nodes):
             raise ValueError("empty graph or duplicate node IDs")
         children = {n.id: [] for n in nodes}
@@ -67,7 +68,7 @@ class PaperGraph:
         if len(order) != len(nodes):
             raise ValueError("cycle in evidence graph")
         self.order = tuple(order)
-        self.children = {k: tuple(sorted(v)) for k, v in children.items()}
+        self.children = MappingProxyType({k: tuple(sorted(v)) for k, v in children.items()})
         self.fingerprint = digest([paper_id, source, [
             [n.id, n.role, n.text, sorted(n.parents)]
             for n in sorted(nodes, key=lambda n: n.id)
@@ -151,9 +152,18 @@ def materialize(g, cut):
         raise ValueError("cut belongs to another graph")
     if cut not in compile_cuts(g):
         raise ValueError("unrecognized cut")
+    return _materialize_verified(g, cut)
+
+
+def _materialize_verified(g, cut):
     return {
         "id": cut.id, "paper_id": g.paper_id, "source": g.source,
         "graph_hash": g.fingerprint, "operation": cut.operation,
         "context": [{"id": k, "text": g.nodes[k].text} for k in cut.context],
         "reference_evidence": [{"id": k, "text": g.nodes[k].text} for k in cut.evidence],
     }
+
+
+def compile_records(g):
+    """Compile once per graph, rather than revalidating every generated cut."""
+    return tuple(_materialize_verified(g, cut) for cut in compile_cuts(g))
