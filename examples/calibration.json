@@ -1,0 +1,6 @@
+{
+  "records": [
+    {"case_id":"a","category":"estimation","judge_id":"fixture-judge","confidence":0.9,"label":true,"reviewer":"synthetic-fixture"},
+    {"case_id":"b","category":"estimation","judge_id":"fixture-judge","confidence":0.2,"label":false,"reviewer":"synthetic-fixture"}
+  ]
+}
