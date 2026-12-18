@@ -13,6 +13,8 @@ def split_corpus(records, seed="pesto-prime-v1"):
         for key in ("paper_id", "family_id", "content_hash"):
             if not isinstance(r[key], str) or not r[key].strip():
                 raise ValueError(f"missing {key}")
+        if any(type(r.get(flag, False)) is not bool for flag in ("holdout", "curated")):
+            raise ValueError("partition flags must be boolean")
         if r["paper_id"] in seen:
             raise ValueError("duplicate paper")
         seen.add(r["paper_id"])
