@@ -2,7 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-from .core import PaperGraph, compile_cuts, materialize
+from .core import PaperGraph, compile_records
 from .corpus import manifest
 from .evaluation import paired_report
 
@@ -16,7 +16,7 @@ def main():
         data = json.load(f)
     if args.command == "compile":
         g = PaperGraph.from_dict(data)
-        result = [materialize(g, cut) for cut in compile_cuts(g)]
+        result = compile_records(g)
     elif args.command == "split":
         result = manifest(data)
     else:
