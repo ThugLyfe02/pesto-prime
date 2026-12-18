@@ -1,7 +1,7 @@
 import json
 import unittest
 from pathlib import Path
-from pesto_prime.core import PaperGraph, Node, compile_cuts, materialize, Cut
+from pesto_prime.core import PaperGraph, Node, compile_cuts, materialize, Cut, compile_records
 from pesto_prime.corpus import manifest, split_corpus
 from pesto_prime.evaluation import Criterion, panel_score, audit_triplet, paired_report
 from pesto_prime.ledger import Outcome, append, verify
@@ -37,6 +37,11 @@ class GraphTests(unittest.TestCase):
             with self.subTest(nodes=nodes), self.assertRaises(ValueError):
                 PaperGraph("p", "s", nodes)
 
+    def test_bulk_and_immutable_nodes(self):
+        self.assertEqual(compile_records(self.g), tuple(materialize(self.g, c) for c in compile_cuts(self.g)))
+        with self.assertRaises(TypeError):
+            self.g.nodes["new"] = Node("new", "gap", "x")
+
     def test_reverse_leakage(self):
         g = PaperGraph("p", "s", [Node("g","gap","solution"),
                                    Node("p","prior_work","context", ("g",))])
@@ -57,6 +62,10 @@ class CorpusTests(unittest.TestCase):
         ]
         self.assertEqual(split_corpus(iter(records)), {"a":"test","b":"test","c":"rl"})
         self.assertEqual(manifest(records), manifest(reversed(records)))
+
+    def test_bad_partition_flag(self):
+        with self.assertRaises(ValueError):
+            split_corpus([dict(paper_id="a", family_id="x", content_hash="a", holdout="false")])
 
     def test_exact_leakage(self):
         with self.assertRaises(ValueError):
