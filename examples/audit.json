@@ -1,0 +1,7 @@
+{
+  "passages": [
+    {"id":"p1","family_id":"a","split":"sft","text":"A fixed histogram estimates quantiles in bounded memory."},
+    {"id":"p2","family_id":"b","split":"test","text":"A fixed histogram estimates quantiles in bounded memory."},
+    {"id":"p3","family_id":"c","split":"rl","text":"Sample variance depends on the number of observations."}
+  ]
+}
