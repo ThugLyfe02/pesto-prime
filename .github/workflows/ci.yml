@@ -20,3 +20,9 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python -m pesto_prime compile examples/graph.json > /tmp/cuts.json
       - run: python -c 'import json; assert len(json.load(open("/tmp/cuts.json"))) == 5'
+      - run: python -m pesto_prime audit examples/audit.json > /tmp/audit.json
+      - run: python -c 'import json; assert json.load(open("/tmp/audit.json"))["status"] == "review_required"'
+      - run: python -m pesto_prime calibrate examples/calibration.json > /tmp/calibration.json
+      - run: python -c 'import json; assert json.load(open("/tmp/calibration.json"))["cases"] == 2'
+      - run: python -m pesto_prime benchmark examples/benchmark.json > /tmp/benchmark.json
+      - run: python -c 'import json; assert json.load(open("/tmp/benchmark.json"))["review_status"] == "eligible_for_human_review"'
